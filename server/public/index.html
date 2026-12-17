@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Online — многопользовательская игра</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Pong Online</h1>
+            <p class="subtitle">Многопользовательская игра в реальном времени · WebSockets</p>
+        </div>
+
+        <div class="status">
+            <span id="connection-dot" class="dot dot-offline"></span>
+            <span id="connection-text">Нет соединения</span>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section id="join-panel" class="panel join-panel">
+            <h2>Вход в игру</h2>
+            <p class="hint">
+                Введите имя. Первые два игрока займут ракетки слева и справа,
+                остальные смогут наблюдать за матчем и занять освободившееся место.
+                Управление — мышь, касание, стрелки ↑ ↓ или W / S.
+            </p>
+
+            <form id="join-form">
+                <input
+                    id="name-input"
+                    maxlength="20"
+                    placeholder="Ваше имя"
+                    autocomplete="nickname"
+                    required
+                >
+                <button type="submit" class="button">Играть</button>
+            </form>
+
+            <p id="join-error" class="error hidden"></p>
+        </section>
+
+        <section id="game" class="hidden">
+            <div class="scoreboard">
+                <div class="team team-left">
+                    <span class="team-name" id="left-name">Свободно</span>
+                    <span class="team-score" id="left-score">0</span>
+                </div>
+
+                <div class="match-status">
+                    <span id="game-status">Ожидание второго игрока…</span>
+                    <small>
+                        до <span id="win-score">7</span> очков · версия
+                        <span id="state-version">v1</span>
+                    </small>
+                </div>
+
+                <div class="team team-right">
+                    <span class="team-score" id="right-score">0</span>
+                    <span class="team-name" id="right-name">Свободно</span>
+                </div>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="board" width="800" height="500"></canvas>
+                <div id="overlay" class="overlay hidden">Ожидание второго игрока…</div>
+            </div>
+
+            <div class="controls">
+                <div class="info-group">
+                    <span id="seat-info" class="seat-info"></span>
+                    <span id="spectators" class="spectators"></span>
+                </div>
+
+                <div class="actions-group">
+                    <button id="pause-button" type="button" class="button secondary hidden">
+                        Пауза
+                    </button>
+
+                    <button id="restart-button" type="button" class="button secondary hidden">
+                        Новая партия
+                    </button>
+
+                    <button id="claim-seat-button" type="button" class="button hidden">
+                        Занять место
+                    </button>
+
+                    <button id="copy-link-button" type="button" class="button secondary">
+                        Скопировать ссылку
+                    </button>
+
+                    <button id="leave-button" type="button" class="button danger">
+                        Выйти
+                    </button>
+                </div>
+            </div>
+
+            <section class="panel settings-panel">
+                <div class="settings-title">
+                    <strong>Общие параметры матча</strong>
+                    <span class="settings-note">Оба игрока могут менять настройки; при одновременном изменении конфликт разрешается по версии состояния.</span>
+                </div>
+
+                <div class="settings-fields">
+                    <label class="setting-field">
+                        <span>Скорость мяча</span>
+                        <select id="speed-mode">
+                            <option value="slow">Спокойная</option>
+                            <option value="normal" selected>Обычная</option>
+                            <option value="fast">Быстрая</option>
+                        </select>
+                    </label>
+
+                    <label class="setting-field">
+                        <span>Игра до</span>
+                        <select id="win-score-select">
+                            <option value="5">5 очков</option>
+                            <option value="7" selected>7 очков</option>
+                            <option value="11">11 очков</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <p class="hint">
+                Двигайте ракетку мышью, пальцем по полю, стрелками ↑ ↓ или клавишами W / S.
+            </p>
+        </section>
+    </main>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
